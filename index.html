@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Luxe | Premium Lifestyle</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    /* CSS Variables & Global Styles */
+    :root {
+      --primary: #0f172a;
+      --secondary: #334155;
+      --accent: #3b82f6;
+      --bg-light: #f8fafc;
+      --white: #ffffff;
+      --text-dark: #1e293b;
+      --text-gray: #64748b;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header */
+    header {
+      background: var(--white);
+      padding: 0 40px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      color: var(--secondary);
+      font-size: 15px;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 24px;
+      color: var(--secondary);
+    }
+
+    .nav-icons i {
+      cursor: pointer;
+      font-size: 18px;
+      transition: var(--transition);
+    }
+
+    .nav-icons i:hover {
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      background-image: url('assets/hero.png');
+      background-size: cover;
+      background-position: center;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      color: white;
+      max-width: 800px;
+      padding: 20px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 32px;
+      opacity: 0.95;
+      font-weight: 500;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background-color: var(--white);
+      color: var(--primary);
+      border-radius: 50px;
+      font-weight: 600;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Layout Container */
+    .container {
+      display: flex;
+      max-width: 1400px;
+      margin: 60px auto;
+      padding: 0 20px;
+      gap: 40px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      flex: 0 0 260px;
+      padding: 30px;
+      /* More padding for better spacing */
+      background: var(--white);
+      /* White background for card-like feel */
+      border-radius: 8px;
+      /* Rounded corners */
+      align-self: flex-start;
+      position: sticky;
+      top: 100px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      /* Subtle shadow for depth */
+      border: 1px solid #e2e8f0;
+      /* Light border */
+    }
+
+    .filter-section h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      color: var(--text-gray);
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+      padding-bottom: 10px;
+      /* Space below title */
+      border-bottom: 1px solid #f1f5f9;
+      /* Separator line */
+    }
+
+    .filter-group {
+      margin-bottom: 24px;
+      /* Spacing between groups */
+    }
+
+    .filter-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .checkbox-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .checkbox-wrapper input[type="checkbox"] {
+      accent-color: var(--primary);
+      /* Custom checkbox color */
+      width: 16px;
+      height: 16px;
+    }
+
+    .checkbox-wrapper span {
+      color: var(--secondary);
+      font-size: 14px;
+      font-weight: 500;
+      /* Slightly bolder text */
+    }
+
+    .checkbox-wrapper:hover span {
+      color: var(--primary);
+    }
+
+
+    /* Main Product Grid */
+    .main {
+      flex: 1;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .sort-select {
+      padding: 8px 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      color: var(--secondary);
+      font-family: inherit;
+      outline: none;
+    }
+
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .card {
+      background-color: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: var(--transition);
+      text-align: center;
+      flex: 1 1 300px;
+      /* Flexbox: Grow, Shrink, Basis */
+      max-width: 400px;
+      border: 1px solid #f1f5f9;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-img-container {
+      background-color: #f8fafc;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover .card-img {
+      transform: scale(1.05);
+    }
+
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .category-tag {
+      color: var(--text-gray);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .card-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+      margin-top: auto;
+      /* Push to bottom if content varies */
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .add-btn:hover {
+      background-color: var(--secondary);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--white);
+      padding: 60px 40px;
+      border-top: 1px solid #f1f5f9;
+      margin-top: 60px;
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+    }
+
+    .footer-col h4 {
+      font-size: 16px;
+      margin-bottom: 20px;
+      color: var(--primary);
+    }
+
+    .footer-col a {
+      display: block;
+      color: var(--text-gray);
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .footer-col a:hover {
+      color: var(--primary);
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 60px;
+      color: var(--text-gray);
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media screen and (max-width: 900px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        position: static;
+      }
+
+      .nav-links {
+        display: none;
+        /* simple hide for mobile for now */
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        <i class="fas fa-layer-group"></i> LUXE
+      </div>
+      <div class="nav-links">
+        <a href="#" class="active">Home</a>
+        <a href="#">Shop</a>
+        <a href="#">Collections</a>
+        <a href="#">About</a>
+        <a href="#">Journal</a>
+      </div>
+      <div class="nav-icons">
+        <i class="fas fa-search"></i>
+        <i class="far fa-heart"></i>
+        <i class="fas fa-shopping-bag"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Elevate Your Everyday</h1>
+      <p>Curated essentials for the modern minimalist. Premium quality, sustainable materials, and timeless design.</p>
+      <button class="btn">Shop Latest</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="filter-section">
+        <div class="filter-group">
+          <h3>Categories</h3>
+          <div class="filter-options">
+            <label class="checkbox-wrapper">
+              <input type="checkbox" checked> <span>All Products</span>
+            </label>
+            <label class="checkbox-wrapper">
+              <input type="checkbox"> <span>Accessories</span>
+            </label>
+            <label class="checkbox-wrapper">
+              <input type="checkbox"> <span>Electronics</span>
+            </label>
+            <label class="checkbox-wrapper">
+              <input type="checkbox"> <span>Footwear</span>
+            </label>
+            <label class="checkbox-wrapper">
+              <input type="checkbox"> <span>Bags</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3>Price Range</h3>
+          <div class="filter-options">
+            <label class="checkbox-wrapper">
+              <input type="checkbox"> <span>Under $100</span>
+            </label>
+            <label class="checkbox-wrapper">
+              <input type="checkbox"> <span>$100 - $300</span>
+            </label>
+            <label class="checkbox-wrapper">
+              <input type="checkbox"> <span>Over $300</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="main">
+      <div class="section-header">
+        <h2 class="section-title">New Arrivals</h2>
+        <select class="sort-select">
+          <option>Sort by: Featured</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Newest</option>
+        </select>
+      </div>
+
+      <div class="product-grid">
+
+        <!-- Product 1: Watch -->
+        <div class="card">
+          <div class="card-img-container">
+            <img src="assets/watch.png" alt="Minimalist Watch" class="card-img">
+          </div>
+          <div class="card-body">
+            <div class="category-tag">Accessories</div>
+            <h3 class="card-title">Classic Chrono Silver</h3>
+            <div class="card-price">$249.00</div>
+            <button class="add-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 2: Headphones -->
+        <div class="card">
+          <div class="card-img-container">
+            <img src="assets/headphones.png" alt="Wireless Headphones" class="card-img">
+          </div>
+          <div class="card-body">
+            <div class="category-tag">Audio</div>
+            <h3 class="card-title">Studio Pro Wireless</h3>
+            <div class="card-price">$399.00</div>
+            <button class="add-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 3: Shoes -->
+        <div class="card">
+          <div class="card-img-container">
+            <img src="assets/shoes.png" alt="Running Shoes" class="card-img">
+          </div>
+          <div class="card-body">
+            <div class="category-tag">Footwear</div>
+            <h3 class="card-title">Aero Flex Runners</h3>
+            <div class="card-price">$129.00</div>
+            <button class="add-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 4: Backpack -->
+        <div class="card">
+          <div class="card-img-container">
+            <img src="assets/backpack.png" alt="Urban Backpack" class="card-img">
+          </div>
+          <div class="card-body">
+            <div class="category-tag">Travel</div>
+            <h3 class="card-title">Commuter Tech Pack</h3>
+            <div class="card-price">$159.00</div>
+            <button class="add-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 5: Sunglasses -->
+        <div class="card">
+          <div class="card-img-container">
+            <img src="assets/sunglasses.png" alt="Premium Sunglasses" class="card-img">
+          </div>
+          <div class="card-body">
+            <div class="category-tag">Accessories</div>
+            <h3 class="card-title">Tortoise Acetate Shades</h3>
+            <div class="card-price">$185.00</div>
+            <button class="add-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#">New Arrivals</a>
+        <a href="#">Best Sellers</a>
+        <a href="#">Collections</a>
+        <a href="#">Sale</a>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <a href="#">Our Story</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Stay Connected</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Twitter</a>
+        <a href="#">Facebook</a>
+        <a href="#">Newsletter</a>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2026 LUXE Inc. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+
+</html>
